@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Centro de Recuperación de Capitales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --bg:#0e1117;
+  --panel:#161b22;
+  --border:#30363d;
+  --text:#e6edf3;
+  --muted:#8b949e;
+  --primary:#58a6ff;
+  --danger:#f85149;
+  --success:#3fb950;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* LOGIN */
+.login-wrapper{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.login-box{
+  width:360px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:28px;
+}
+.login-box h1{margin:0 0 8px;font-size:18px}
+.login-box p{margin:0 0 20px;font-size:12px;color:var(--muted)}
+.login-box label{font-size:12px;color:var(--muted)}
+.login-box input{
+  width:100%;
+  margin:6px 0 16px;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:#0d1117;
+  color:var(--text);
+}
+.login-box button{
+  width:100%;
+  padding:12px;
+  border-radius:6px;
+  border:1px solid var(--primary);
+  background:transparent;
+  color:var(--primary);
+  cursor:pointer;
+}
+.login-box button:hover{
+  background:var(--primary);
+  color:#0e1117;
+}
+
+/* DASHBOARD */
+#dashboard{display:none}
+
+header{
+  padding:18px 24px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+}
+header h1{margin:0;font-size:20px}
+header .sub{font-size:12px;color:var(--muted)}
+
+.container{
+  padding:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:16px;
+}
+.panel h2{margin:0 0 12px;font-size:14px;color:var(--primary)}
+.panel p,.panel li{font-size:13px}
+
+.status-bar{
+  grid-column:1/-1;
+  padding:14px 18px;
+  background:#0d1117;
+  border:1px solid var(--border);
+  border-left:4px solid var(--danger);
+  border-radius:6px;
+}
+
+.amount-box{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px;
+  background:#0d1117;
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+.amount{
+  font-size:26px;
+  font-weight:700;
+  color:var(--success);
+}
+
+button.action{
+  padding:12px 18px;
+  border-radius:6px;
+  border:1px solid var(--success);
+  background:transparent;
+  color:var(--success);
+  font-weight:600;
+  cursor:pointer;
+}
+button.action:hover{
+  background:var(--success);
+  color:#0e1117;
+}
+
+footer{
+  padding:14px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal-box{
+  width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:24px;
+}
+.modal-box h3{
+  margin:0 0 10px;
+  font-size:16px;
+  color:var(--primary);
+}
+.modal-box p{
+  font-size:13px;
+  color:var(--text);
+  line-height:1.5;
+}
+.modal-box button{
+  margin-top:16px;
+  padding:10px 14px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:#0d1117;
+  color:var(--text);
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrapper" id="login">
+  <div class="login-box">
+    <h1>Acceso Seguro</h1>
+    <p>Centro de Recuperación de Capitales</p>
+    <label>Usuario</label>
+    <input>
+    <label>Contraseña</label>
+    <input type="password">
+    <button onclick="login()">Iniciar Sesión</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<header>
+  <h1>Centro de Recuperación de Capitales</h1>
+  <div class="sub">Gestión financiera y cumplimiento</div>
+</header>
+
+<div class="container">
+
+  <div class="status-bar">
+    <strong style="color:#f85149">Cuenta Bloqueada – Revolut</strong>
+  </div>
+
+  <div class="panel">
+    <h2>Perfil del Titular</h2>
+    <ul>
+      <li><strong>PEDRO MARCA</strong></li>
+      <li>Cuenta asociada: Revolut</li>
+      <li>Monto observado: 20.000</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Gestión del Caso</h2>
+    <p>
+      Responsable asignada:<br>
+      <strong>Bella Marquez</strong><br>
+      Asesora Financiera
+    </p>
+  </div>
+
+  <div class="panel" style="grid-column:1/-1">
+    <div class="amount-box">
+      <div>
+        <div style="font-size:11px;color:var(--muted)">
+          Monto requerido para iniciar recuperación
+        </div>
+        <div class="amount">800</div>
+      </div>
+      <button class="action" onclick="showModal()">Iniciar Proceso</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Centro de Recuperación de Capitales — Panel Interno
+</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Continuación del Proceso</h3>
+    <p>
+      Para continuar con la gestión de recuperación de fondos,
+      comuníquese con la asesora financiera a cargo de su proceso:
+    </p>
+    <p>
+      <strong>Bella Marquez</strong><br>
+      Empresa: <strong>Orbex</strong>
+    </p>
+    <button onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+function login(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+}
+function showModal(){
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
